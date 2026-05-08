@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffeef8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease-in;
+            width: 100%;
+        }
+
+        .active { display: flex; }
+
+        h1 { color: #d63384; font-size: 2.5rem; }
+        p { color: #555; font-size: 1.2rem; max-width: 80%; }
+
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+            z-index: 1000; /* Keeps buttons above balloons */
+        }
+
+        button:hover { transform: scale(1.1); background-color: #ff1493; }
+
+        /* Cake Styling */
+        .cake { width: 150px; height: 100px; background: #f4a460; position: relative; border-radius: 10px 10px 0 0; margin-top: 50px; border-bottom: 5px solid #d2691e;}
+        .candle { width: 10px; height: 40px; background: #fff; position: absolute; top: -40px; left: 70px; }
+        .flame {
+            width: 15px; height: 20px; background: orange;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute; top: -20px; left: -2px;
+            box-shadow: 0 0 10px orange;
+            cursor: pointer;
+        }
+        .flame.out { display: none; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <h1>Happy Birthday <br> My Pasandida Aurat! 🌸</h1>
+        <button onclick="nextPage('page2')">Click for a Surprise</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>Fill the Room with Love</h1>
+        <p>Click the button, then tap the balloons to pop them!</p>
+        <button onclick="addBalloons()">Add Balloons 🎈</button>
+        <button onclick="nextPage('page3')" style="background-color: #db7093;">Next: The Cake</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h1>Make a Wish...</h1>
+        <p>(Tap the flame to blow out the candle)</p>
+        <div class="cake">
+            <div class="candle">
+                <div class="flame" id="flame" onclick="blowCandle()"></div>
+            </div>
+        </div>
+        <button id="finalBtn" style="display:none;" onclick="nextPage('page4')">FINAL MESSAGE</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>To: UMMEHANI</h1>
+        <p>
+            Happy Birthday Ummehani💝🎂🥳, may Allah bless you and accept all your Dua's. 
+            May God bless you with happiness & joy❤️. <br><br>
+            Once again, Happy Birthday 💗<br><br>
+            "You make every day brighter just by being in it."
+        </p>
+        <p>Love, <br> KAASH BATA PATA</p>
+    </div>
+
+    <script>
+        function nextPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function addBalloons() {
+            const container = document.body;
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                
+                // Styling the balloon
+                balloon.style.position = 'absolute';
+                balloon.style.bottom = '-100px';
+                balloon.style.width = '60px';
+                balloon.style.height = '80px';
+                balloon.style.borderRadius = '50%';
+                balloon.style.cursor = 'pointer';
+                balloon.style.zIndex = '1';
+                balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+                balloon.style.left = Math.random() * 90 + 'vw';
+                
+                // Animation for going up
+                const duration = Math.random() * 3 + 3;
+                balloon.style.transition = `transform ${duration}s linear, opacity 0.2s`;
+                
+                container.appendChild(balloon);
+
+                // Trigger the movement
+                setTimeout(() => {
+                    balloon.style.transform = `translateY(-125vh)`;
+                }, 50);
+
+                // Pop on click
+                balloon.onclick = function() {
+                    this.style.transform = 'scale(1.5)';
+                    this.style.opacity = '0';
+                    setTimeout(() => this.remove(), 200);
+                };
+
+                // Remove if it floats away without being popped
+                setTimeout(() => {
+                    if (balloon.parentNode) balloon.remove();
+                }, duration * 1000);
+            }
+        }
+
+        function blowCandle() {
+            document.getElementById('flame').classList.add('out');
+            alert("Happy Birthday! May all your wishes come true.");
+            document.getElementById('finalBtn').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
